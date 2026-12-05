@@ -13,12 +13,16 @@ class PublicInvitationController extends Controller
     /**
      * Display the public wedding invitation page.
      */
-    public function show(string $slug): View
+    public function show(Request $request, string $slug): View
     {
         $invitation = Invitation::where('slug', $slug)
-            ->with(['template', 'galleries' => function ($query): void {
-                $query->orderBy('order');
-            }])
+            ->with([
+                'user',
+                'template',
+                'galleries' => function ($query): void {
+                    $query->orderBy('order');
+                },
+            ])
             ->firstOrFail();
 
         // If invitation is draft, only allow owner to preview
@@ -39,10 +43,15 @@ class PublicInvitationController extends Controller
             'declined' => $invitation->guests()->declined()->count(),
         ];
 
-        return view('public.invitation', [
+        $rawGuestName = trim(strip_tags((string) $request->query('to', '')));
+        $guestName = $rawGuestName !== '' ? mb_substr($rawGuestName, 0, 100) : 'Tamu Undangan';
+
+        return view($invitation->resolvePublicView(), [
             'invitation' => $invitation,
             'wishes' => $wishes,
             'guestStats' => $guestStats,
+            'guestName' => $guestName,
+            'isWhiteLabel' => (bool) $invitation->user?->hasFeature('white_label'),
         ]);
     }
 

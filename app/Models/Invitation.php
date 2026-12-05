@@ -98,6 +98,28 @@ class Invitation extends Model
     }
 
     /**
+     * Get AI generation logs associated with this invitation.
+     */
+    public function aiGenerationLogs(): HasMany
+    {
+        return $this->hasMany(AiGenerationLog::class);
+    }
+
+    /**
+     * Resolve the Blade view path for rendering this invitation publicly.
+     */
+    public function resolvePublicView(): string
+    {
+        $slug = $this->template?->slug;
+
+        if ($slug && view()->exists("public.templates.{$slug}")) {
+            return "public.templates.{$slug}";
+        }
+
+        return 'public.invitation';
+    }
+
+    /**
      * Get dresscode text alias.
      */
     public function getDresscodeTextAttribute(): ?string

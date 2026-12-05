@@ -1,0 +1,12 @@
+flowchart TD
+    A([Mulai]) --> B[Login ke Dashboard]
+    B --> C{Cek Kuota Undangan?}
+    C -- Habis --> D[Redirect ke /subscription]
+    C -- Tersedia --> E[Isi Data Mempelai, Acara & Tema]
+    E --> F[Generate Slug Unik & Simpan Draft]
+    F --> G[Lengkapi Galeri, Musik, Amplop, Love Story]
+    G --> H[Pratinjau Undangan]
+    H --> I[Klik Publish Sekarang]
+    I --> J[Bagikan Link Publik via WhatsApp]
+    J --> K[Pantau RSVP & Ekspor CSV]
+    K --> L([Selesai])

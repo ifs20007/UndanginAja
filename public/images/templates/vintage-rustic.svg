@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="Vintage Rustic">
+  <rect width="600" height="800" fill="#F6EFE6"/>
+  <rect x="34" y="34" width="532" height="732" rx="6" fill="none" stroke="#8C6D46" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="175" y="160" width="250" height="230" rx="4" fill="#ECE1D3" stroke="#8C6D46" stroke-opacity="0.45"/>
+  <text x="300" y="292" text-anchor="middle" font-family="Georgia, serif" font-size="54" fill="#6F5130">V &amp; R</text>
+  <text x="300" y="468" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#2E2318">Vintage Rustic</text>
+  <text x="300" y="514" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#765D44" letter-spacing="3">HANGAT &amp; NATURAL</text>
+  <rect x="200" y="595" width="200" height="46" rx="8" fill="#8C6D46"/>
+  <text x="300" y="623" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Tema Premium</text>
+</svg>

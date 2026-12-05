@@ -1,0 +1,16 @@
+graph TB
+    subgraph Core["UndanginAja Core Application"]
+        AuthMod["Auth & Profile Module"]
+        InvMod["Invitation Control Suite"]
+        TplMod["Template & Flagship Resolver Module"]
+        GuestMod["Guest, RSVP & CSV Export Module"]
+        BillMod["Subscription & Midtrans Billing Module"]
+        AIMod["AI Love Story Copywriting Module (PLANNED)"]
+    end
+
+    InvMod --> TplMod
+    InvMod --> GuestMod
+    InvMod --> AIMod
+    InvMod --> BillMod
+    AIMod --> BillMod
+    GuestMod --> BillMod

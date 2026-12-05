@@ -1,0 +1,15 @@
+graph LR
+    Client["Client Browser (Mobile/Desktop)"]
+    HTTPS["Nginx / HTTPS Reverse Proxy (TLS 1.2+)"]
+    PHP["PHP-FPM 8.4 + Laravel App"]
+    DB[("MySQL 8.0+")]
+    Disk[("Local Storage / S3 Media")]
+    Midtrans["Midtrans Production API"]
+    LLM["LLM API Provider (FR-025)"]
+
+    Client --> HTTPS --> PHP
+    PHP --> DB
+    PHP --> Disk
+    PHP --> Midtrans
+    Midtrans --> HTTPS
+    PHP -.-> LLM

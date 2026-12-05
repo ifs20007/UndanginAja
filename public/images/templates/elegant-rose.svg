@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="Elegant Rose">
+  <rect width="600" height="800" fill="#FDF8F7"/>
+  <rect x="32" y="32" width="536" height="736" rx="10" fill="none" stroke="#9F4A54" stroke-opacity="0.3" stroke-width="1.5"/>
+  <circle cx="300" cy="270" r="105" fill="#F6ECEB" stroke="#9F4A54" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="300" y="286" text-anchor="middle" font-family="Georgia, serif" font-size="56" fill="#9F4A54">W &amp; R</text>
+  <text x="300" y="455" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#1F1B18">Elegant Rose</text>
+  <line x1="220" y1="490" x2="380" y2="490" stroke="#9F4A54" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="300" y="530" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6B635B" letter-spacing="3">KLASIK &amp; ROMANTIS</text>
+  <rect x="200" y="595" width="200" height="46" rx="8" fill="#9F4A54"/>
+  <text x="300" y="623" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Lihat Pratinjau</text>
+</svg>

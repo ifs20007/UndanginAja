@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="Clean Minimalist">
+  <rect width="600" height="800" fill="#FFFFFF"/>
+  <rect x="36" y="36" width="528" height="728" fill="none" stroke="#E5E1DB" stroke-width="1.5"/>
+  <line x1="160" y1="210" x2="440" y2="210" stroke="#1F1B18" stroke-width="1"/>
+  <text x="300" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="58" fill="#1F1B18">C &amp; M</text>
+  <line x1="160" y1="335" x2="440" y2="335" stroke="#1F1B18" stroke-width="1"/>
+  <text x="300" y="455" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#1F1B18">Clean Minimalist</text>
+  <text x="300" y="502" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6B635B" letter-spacing="3">RINGKAS &amp; BERSIH</text>
+  <rect x="200" y="595" width="200" height="46" rx="8" fill="#1F1B18"/>
+  <text x="300" y="623" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Lihat Pratinjau</text>
+</svg>

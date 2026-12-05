@@ -1,0 +1,14 @@
+graph TB
+    User["Pengguna B2C / B2B<br/>(Calon Pengantin & WO)"]
+    Guest["Tamu Undangan<br/>(Public Mobile Browser)"]
+    App["Platform SaaS UndanginAja<br/>(Laravel MVC + Blade/Alpine)"]
+    Midtrans["Midtrans Payment Gateway<br/>(Snap API & Webhook)"]
+    LLM["External LLM API<br/>(AI Love Story Copywriting - PLANNED)"]
+    WA["WhatsApp / Google Maps<br/>(Deep Links & Planned WA Gateway)"]
+
+    User -->|"Kelola Undangan, Galeri, RSVP & Billing"| App
+    Guest -->|"Buka Undangan & Submit RSVP"| App
+    App -->|"Snap Token & Checkout"| Midtrans
+    Midtrans -->|"Webhook Settlement"| App
+    App -.->|"Generate Narasi Love Story (FR-025)"| LLM
+    Guest -->|"Rute Lokasi & Share WA"| WA

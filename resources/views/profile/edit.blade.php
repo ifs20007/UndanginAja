@@ -1,29 +1,31 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+@extends('layouts.dashboard')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
-            </div>
+@section('title', 'Pengaturan Akun')
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
+@section('content')
+<div class="max-w-4xl space-y-6">
+    <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#8C6D46]">Akun</p>
+        <h2 class="mt-1 text-2xl font-semibold text-[#1F1B18]">Pengaturan Akun</h2>
+        <p class="mt-1 text-sm text-[#6B635B]">Kelola informasi profil, kata sandi, dan keamanan akun UndanginAja milikmu.</p>
+    </div>
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
-            </div>
+    <div class="bg-white rounded-xl border border-[#E7E2DA] p-6 sm:p-8">
+        <div class="max-w-xl">
+            @include('profile.partials.update-profile-information-form')
         </div>
     </div>
-</x-app-layout>
+
+    <div class="bg-white rounded-xl border border-[#E7E2DA] p-6 sm:p-8">
+        <div class="max-w-xl">
+            @include('profile.partials.update-password-form')
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl border border-[#A63D40]/35 p-6 sm:p-8">
+        <div class="max-w-xl">
+            @include('profile.partials.delete-user-form')
+        </div>
+    </div>
+</div>
+@endsection

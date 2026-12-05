@@ -79,6 +79,8 @@ class Plan extends Model
         'white_label' => ['business'],
         'love_story' => ['business'],
         'love_stories' => ['business'],
+        'love_story_copywriting' => ['business'],
+        'ai_copywriting' => ['business'],
         'voice_comment' => ['business'],
         'voice_comments' => ['business'],
         'guest_on_screen' => ['business'],

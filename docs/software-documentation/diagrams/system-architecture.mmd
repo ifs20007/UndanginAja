@@ -1,0 +1,29 @@
+graph TD
+    subgraph Presentation["Presentation Layer (Mobile-First)"]
+        Blade["Laravel Blade Views + Template Resolver"]
+        Alpine["Alpine.js (Countdown, Audio, Lightbox, RSVP AJAX, AI Modal)"]
+        Tailwind["Tailwind CSS + Vite Bundle"]
+    end
+
+    subgraph Routing["Routing & Middleware Layer"]
+        WebRoutes["routes/web.php & auth.php"]
+        MW["Middleware: auth, verified, throttle, CSRF (exempt /payments/notification)"]
+    end
+
+    subgraph Application["Application Layer"]
+        Ctrl["Controllers (Invitation, Public, Guest, Template, Transaction, AI Copywriting)"]
+        Req["Form Requests & InvitationPolicy"]
+    end
+
+    subgraph Domain["Domain & Service Layer"]
+        Models["Eloquent Models + Plan::FEATURE_MAP + Enums"]
+        Services["Services (LoveStoryCopywritingService, Payment/WA Services)"]
+    end
+
+    subgraph Data["Data & External Layer"]
+        MySQL[("MySQL 8.0+ Database")]
+        Storage[("Public Storage (storage/app/public)")]
+        Ext["Midtrans API / LLM API"]
+    end
+
+    Presentation --> Routing --> Application --> Domain --> Data

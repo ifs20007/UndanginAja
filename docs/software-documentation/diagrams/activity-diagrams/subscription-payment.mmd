@@ -1,0 +1,12 @@
+flowchart TD
+    A([Pilih Paket Berbayar]) --> B[Buka Halaman Checkout]
+    B --> C[Klik Bayar -> POST /transactions]
+    C --> D[Buat Record Pending & Ambil Snap Token]
+    D --> E[Tampilkan Popup Midtrans Snap]
+    E --> F[Pengguna Menyelesaikan Pembayaran]
+    F --> G[Midtrans Kirim Webhook POST /payments/notification]
+    G --> H{Status Settlement / Capture Accept?}
+    H -- Ya --> I[Update Status Paid & Perpanjang Paket 30 Hari]
+    H -- Tidak --> J[Update Status Failed]
+    I --> K([Fitur Premium Terbuka])
+    J --> L([Selesai])

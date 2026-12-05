@@ -64,6 +64,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Get AI copywriting generation logs for this user.
+     */
+    public function aiGenerationLogs(): HasMany
+    {
+        return $this->hasMany(AiGenerationLog::class);
+    }
+
+    /**
      * Check if user has an active subscription.
      */
     public function hasActiveSubscription(): bool

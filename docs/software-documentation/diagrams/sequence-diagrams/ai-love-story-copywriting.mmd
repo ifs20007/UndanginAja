@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor User as Paid User (Love Story Tier)
+    participant UI as Edit View (Alpine.js Modal)
+    participant Ctrl as LoveStoryCopywritingController
+    participant Svc as LoveStoryCopywritingService
+    participant DB as MySQL (ai_generation_logs)
+    participant LLM as External LLM API
+
+    User->>UI: Pilih Tone & Isi Poin Momen, Klik "Bantu Tulis AI"
+    UI->>Ctrl: POST /invitations/{id}/love-story/generate
+    Ctrl->>Ctrl: Verifikasi Ownership (Policy) & hasFeature('love_story')
+    alt Tidak Berhak
+        Ctrl-->>UI: 403 Forbidden (Tampilkan Paywall Upgrade)
+    else Berhak
+        Ctrl->>DB: Cek Kuota Harian (ai_generation_logs)
+        Ctrl->>Svc: generate(coupleNames, tone, milestones)
+        Svc->>LLM: Structured JSON Prompt (timeout 15s)
+        LLM-->>Svc: Draft JSON [{date, title, story}]
+        Svc-->>Ctrl: Validated Stories Array
+        Ctrl->>DB: Insert Log Pemakaian AI
+        Ctrl-->>UI: 200 JSON {stories: [...]}
+        UI-->>User: Tampilkan Pratinjau -> Edit / Terapkan ke Timeline
+    end

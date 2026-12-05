@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="Modern Luxury">
+  <rect width="600" height="800" fill="#F7F5F2"/>
+  <rect x="0" y="0" width="600" height="390" fill="#2A2623"/>
+  <text x="300" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="64" fill="#FAF8F5" letter-spacing="4">M &amp; L</text>
+  <line x1="230" y1="255" x2="370" y2="255" stroke="#B89B6A" stroke-width="1.5"/>
+  <text x="300" y="475" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="#1F1B18">Modern Luxury</text>
+  <text x="300" y="520" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6B635B" letter-spacing="3">EDITORIAL KONTEMPORER</text>
+  <rect x="200" y="595" width="200" height="46" rx="8" fill="#2A2623"/>
+  <text x="300" y="623" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#FAF8F5">Tema Premium</text>
+</svg>

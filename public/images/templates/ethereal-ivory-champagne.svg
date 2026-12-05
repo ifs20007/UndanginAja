@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="Ethereal Ivory &amp; Champagne">
+  <rect width="600" height="800" fill="#FAF7F2"/>
+  <rect x="28" y="28" width="544" height="744" rx="8" fill="none" stroke="#B89B6A" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="40" y="40" width="520" height="720" rx="6" fill="none" stroke="#B89B6A" stroke-opacity="0.22" stroke-width="1"/>
+  <path d="M180 410 V220 A120 120 0 0 1 420 220 V410 Z" fill="#F3EDE2" stroke="#B89B6A" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="300" y="285" text-anchor="middle" font-family="Georgia, serif" font-size="68" fill="#8C6D46" letter-spacing="4">R &amp; A</text>
+  <line x1="230" y1="322" x2="370" y2="322" stroke="#B89B6A" stroke-width="1"/>
+  <text x="300" y="358" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6E6259" letter-spacing="4">THE WEDDING OF</text>
+  <text x="300" y="485" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#2C2621">Raka &amp; Alya</text>
+  <text x="300" y="532" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#6E6259" letter-spacing="2">ETHEREAL IVORY &amp; CHAMPAGNE</text>
+  <rect x="195" y="590" width="210" height="48" rx="24" fill="#2C2621"/>
+  <text x="300" y="619" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#FAF7F2" letter-spacing="1.5">BUKA UNDANGAN</text>
+  <circle cx="240" cy="692" r="10" fill="#FAF7F2" stroke="#B89B6A"/>
+  <circle cx="280" cy="692" r="10" fill="#D9C5A0"/>
+  <circle cx="320" cy="692" r="10" fill="#A89886"/>
+  <circle cx="360" cy="692" r="10" fill="#6F806E"/>
+</svg>

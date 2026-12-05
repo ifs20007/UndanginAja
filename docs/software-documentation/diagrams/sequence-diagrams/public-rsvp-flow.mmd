@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor Guest
+    participant Browser as Mobile Browser (Alpine.js)
+    participant App as PublicInvitationController
+    participant DB as MySQL
+
+    Guest->>Browser: Buka /undangan/{slug}?to=Nama+Tamu
+    Browser->>App: GET /undangan/{slug}
+    App->>DB: Load invitation + template + galleries + wishes
+    App-->>Browser: Render Flagship/Public Template HTML
+    Guest->>Browser: Klik "Buka Undangan" (start audio) & isi RSVP
+    Browser->>App: POST /undangan/{slug}/rsvp (JSON + CSRF)
+    App->>DB: Insert into guests (responded_at = now)
+    App-->>Browser: 200 JSON {success: true, guest}
+    Browser-->>Guest: Tampilkan Sukses & Tambah Ucapan ke Live Feed

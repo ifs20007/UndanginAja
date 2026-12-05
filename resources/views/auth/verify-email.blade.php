@@ -1,31 +1,39 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
-    </div>
-
-    @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-green-600">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
+    <div class="space-y-6">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#8C6D46]">Verifikasi Email</p>
+            <h2 class="mt-1 font-serif text-3xl font-semibold text-[#1F1B18]">Konfirmasi Alamat Emailmu</h2>
+            <p class="mt-2 text-xs sm:text-sm text-[#6B635B] leading-relaxed">
+                Terima kasih telah mendaftar. Sebelum mulai, silakan klik tautan verifikasi yang baru saja kami kirim ke emailmu. Jika belum masuk, kamu dapat meminta kirim ulang di bawah ini.
+            </p>
         </div>
-    @endif
 
-    <div class="mt-4 flex items-center justify-between">
-        <form method="POST" action="{{ route('verification.send') }}">
-            @csrf
-
-            <div>
-                <x-primary-button>
-                    {{ __('Resend Verification Email') }}
-                </x-primary-button>
+        @if (session('status') === 'verification-link-sent')
+            <div role="status" class="p-3.5 rounded-lg bg-[#FAF8F5] border border-[#3F6A58]/40 text-xs text-[#3F6A58] font-medium">
+                Tautan verifikasi baru telah dikirim ke alamat email pendaftaranmu.
             </div>
-        </form>
+        @endif
 
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+            <form method="POST" action="{{ route('verification.send') }}">
+                @csrf
+                <button
+                    type="submit"
+                    class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-lg bg-[#9F4A54] hover:bg-[#853B44] text-white text-xs sm:text-sm font-semibold transition"
+                >
+                    Kirim Ulang Verifikasi
+                </button>
+            </form>
 
-            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                {{ __('Log Out') }}
-            </button>
-        </form>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button
+                    type="submit"
+                    class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-lg border border-[#E7E2DA] text-xs sm:text-sm font-semibold text-[#6B635B] hover:text-[#1F1B18] hover:bg-[#FAF8F5] transition"
+                >
+                    Keluar
+                </button>
+            </form>
+        </div>
     </div>
 </x-guest-layout>

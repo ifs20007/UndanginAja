@@ -1,0 +1,28 @@
+graph LR
+    Guest((Public Guest))
+    Free((Free User))
+    Paid((Paid User: Pro/Business/Signature))
+    Midtrans((Midtrans Gateway))
+
+    UC1(["UC-001: Register & Auth"])
+    UC2(["UC-002: CRUD & Publish Undangan"])
+    UC3(["UC-003: Galeri Foto & Media"])
+    UC4(["UC-004: Love Story & AI Copywriting (FR-025)"])
+    UC5(["UC-005: Pilih & Terapkan Template (FR-026)"])
+    UC6(["UC-006: Upgrade Paket & Checkout"])
+    UC7(["UC-007: Buka Undangan & Submit RSVP"])
+    UC8(["UC-008: Kelola Tamu & Ekspor CSV"])
+
+    Free --> UC1
+    Free --> UC2
+    Free --> UC3
+    Free --> UC5
+    Free --> UC6
+    Paid --> UC2
+    Paid --> UC3
+    Paid --> UC4
+    Paid --> UC5
+    Paid --> UC6
+    Paid --> UC8
+    Guest --> UC7
+    Midtrans --> UC6

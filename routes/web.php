@@ -4,31 +4,38 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\InvitationGalleryController;
+use App\Http\Controllers\LoveStoryCopywritingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicInvitationController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\TemplateController;
 use App\Http\Controllers\TransactionController;
+use App\Models\Invitation;
 use App\Models\Plan;
 use App\Models\Template;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     try {
-        $plans = Plan::all();
-        $templates = Template::take(6)->get();
+        $plans = Plan::orderBy('price')->get();
+        $templates = Template::orderByDesc('is_premium')->orderBy('name')->get();
+        $demoInvitation = Invitation::published()
+            ->where('slug', 'raka-dan-alya')
+            ->first();
     } catch (Throwable) {
         $plans = collect();
         $templates = collect();
+        $demoInvitation = null;
     }
 
-    return view('welcome', compact('plans', 'templates'));
+    return view('welcome', compact('plans', 'templates', 'demoInvitation'));
 });
 
 // Public Invitation, RSVP & Template Preview routes (No auth)
 Route::get('/undangan/{slug}', [PublicInvitationController::class, 'show'])
     ->name('public.invitation');
 Route::post('/undangan/{slug}/rsvp', [PublicInvitationController::class, 'rsvp'])
+    ->middleware('throttle:rsvp')
     ->name('public.rsvp');
 Route::get('/templates/{template:slug}/preview', [TemplateController::class, 'preview'])
     ->name('templates.preview');
@@ -46,6 +53,9 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::resource('invitations', InvitationController::class);
     Route::post('/invitations/{invitation}/toggle-publish', [InvitationController::class, 'togglePublish'])
         ->name('invitations.togglePublish');
+    Route::post('/invitations/{invitation}/love-story/generate', [LoveStoryCopywritingController::class, 'generate'])
+        ->middleware('throttle:ai-copywriting')
+        ->name('invitations.love-story.generate');
 
     // Gallery Photo Management
     Route::post('/invitations/{invitation}/galleries', [InvitationGalleryController::class, 'store'])
@@ -70,7 +80,9 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::get('/subscription', [SubscriptionController::class, 'index'])->name('subscription.index');
     Route::get('/subscription/checkout/{plan:slug}', [SubscriptionController::class, 'checkout'])
         ->name('subscription.checkout');
-    Route::post('/transactions', [TransactionController::class, 'store'])->name('transactions.store');
+    Route::post('/transactions', [TransactionController::class, 'store'])
+        ->middleware('throttle:payment')
+        ->name('transactions.store');
 
     // Profile Management
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

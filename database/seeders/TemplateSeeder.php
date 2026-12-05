@@ -15,9 +15,17 @@ class TemplateSeeder extends Seeder
     {
         $templates = [
             [
+                'name' => 'Ethereal Ivory & Champagne',
+                'slug' => 'ethereal-ivory-champagne',
+                'thumbnail' => '/images/templates/ethereal-ivory-champagne.svg',
+                'category' => TemplateCategory::Elegant,
+                'is_premium' => true,
+                'preview_url' => null,
+            ],
+            [
                 'name' => 'Elegant Rose',
                 'slug' => 'elegant-rose',
-                'thumbnail' => '/images/templates/elegant-rose.jpg',
+                'thumbnail' => '/images/templates/elegant-rose.svg',
                 'category' => TemplateCategory::Elegant,
                 'is_premium' => false,
                 'preview_url' => null,
@@ -25,7 +33,7 @@ class TemplateSeeder extends Seeder
             [
                 'name' => 'Royal Gold',
                 'slug' => 'royal-gold',
-                'thumbnail' => '/images/templates/royal-gold.jpg',
+                'thumbnail' => '/images/templates/royal-gold.svg',
                 'category' => TemplateCategory::Elegant,
                 'is_premium' => true,
                 'preview_url' => null,
@@ -33,7 +41,7 @@ class TemplateSeeder extends Seeder
             [
                 'name' => 'Garden Party',
                 'slug' => 'garden-party',
-                'thumbnail' => '/images/templates/garden-party.jpg',
+                'thumbnail' => '/images/templates/garden-party.svg',
                 'category' => TemplateCategory::Rustic,
                 'is_premium' => false,
                 'preview_url' => null,
@@ -41,7 +49,7 @@ class TemplateSeeder extends Seeder
             [
                 'name' => 'Vintage Rustic',
                 'slug' => 'vintage-rustic',
-                'thumbnail' => '/images/templates/vintage-rustic.jpg',
+                'thumbnail' => '/images/templates/vintage-rustic.svg',
                 'category' => TemplateCategory::Rustic,
                 'is_premium' => true,
                 'preview_url' => null,
@@ -49,7 +57,7 @@ class TemplateSeeder extends Seeder
             [
                 'name' => 'Clean Minimalist',
                 'slug' => 'clean-minimalist',
-                'thumbnail' => '/images/templates/clean-minimalist.jpg',
+                'thumbnail' => '/images/templates/clean-minimalist.svg',
                 'category' => TemplateCategory::Minimalist,
                 'is_premium' => false,
                 'preview_url' => null,
@@ -57,7 +65,7 @@ class TemplateSeeder extends Seeder
             [
                 'name' => 'Modern Luxury',
                 'slug' => 'modern-luxury',
-                'thumbnail' => '/images/templates/modern-luxury.jpg',
+                'thumbnail' => '/images/templates/modern-luxury.svg',
                 'category' => TemplateCategory::Modern,
                 'is_premium' => true,
                 'preview_url' => null,

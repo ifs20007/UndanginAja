@@ -1,236 +1,218 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Dashboard')
+@section('title', 'Ringkasan')
 
 @section('content')
+@php
+    $user = auth()->user();
+    $currentPlan = $user->current_plan;
+    $remainingQuota = $user->remaining_invitations;
+@endphp
+
 <div class="space-y-8">
-    <!-- Welcome Heading -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <!-- Greeting Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-            <h2 class="text-2xl font-bold text-slate-900">Selamat datang kembali, {{ auth()->user()->name }}! 👋</h2>
-            <p class="mt-1 text-slate-600">Berikut ikhtisar performa dan aktivitas undangan pernikahan digital Anda.</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#8C6D46]">Ruang Kerja Undangan</p>
+            <h2 class="mt-1 text-2xl font-semibold text-[#1F1B18]">Halo, {{ $user->name }}</h2>
+            <p class="mt-1 text-sm text-[#6B635B]">Pantau status undangan, konfirmasi tamu, dan sisa kuota paket aktifmu.</p>
         </div>
-        <div>
-            <a 
-                href="{{ route('invitations.create') }}" 
-                class="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold text-sm rounded-xl shadow-sm hover:from-rose-600 hover:to-pink-600 transition"
+        <div class="flex flex-wrap items-center gap-2.5">
+            <a
+                href="{{ route('templates.index') }}"
+                class="inline-flex items-center justify-center min-h-[42px] px-4 py-2 rounded-lg border border-[#E7E2DA] bg-white hover:bg-[#FAF8F5] text-sm font-semibold text-[#1F1B18] transition"
             >
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                Jelajahi Tema
+            </a>
+            <a
+                href="{{ route('invitations.create') }}"
+                class="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-[#9F4A54] hover:bg-[#853B44] text-white text-sm font-semibold transition"
+            >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
-                <span>Buat Undangan Baru</span>
+                <span>Buat Undangan</span>
             </a>
         </div>
     </div>
 
-    <!-- Stats Cards Grid -->
-    <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Total Invitations -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                </svg>
-            </div>
+    <!-- Onboarding Checklist for First-Time Users -->
+    @if($stats['total_invitations'] === 0)
+        <section class="p-6 rounded-xl bg-white border border-[#E7E2DA] space-y-5">
             <div>
-                <p class="text-2xl font-bold text-slate-900">{{ $stats['total_invitations'] }}</p>
-                <p class="text-xs sm:text-sm text-slate-500 font-medium">Total Undangan</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#9F4A54]">Mulai dalam 3 Langkah</p>
+                <h3 class="mt-1 text-lg font-semibold text-[#1F1B18]">Siapkan undangan pertamamu</h3>
+                <p class="text-sm text-[#6B635B] mt-0.5">Belum ada undangan yang dibuat. Kamu selalu bisa mengubah detailnya nanti sebelum dibagikan.</p>
             </div>
+            <div class="grid md:grid-cols-3 gap-4">
+                <a href="{{ route('invitations.create') }}" class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] hover:border-[#9F4A54] transition space-y-1.5">
+                    <span class="text-xs font-semibold text-[#9F4A54]">Langkah 1</span>
+                    <p class="text-sm font-semibold text-[#1F1B18]">Isi Data Mempelai &amp; Acara</p>
+                    <p class="text-xs text-[#6B635B]">Masukkan nama kedua mempelai, tanggal akad, lokasi gedung, dan tautan Google Maps.</p>
+                </a>
+                <a href="{{ route('templates.index') }}" class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] hover:border-[#9F4A54] transition space-y-1.5">
+                    <span class="text-xs font-semibold text-[#8C6D46]">Langkah 2</span>
+                    <p class="text-sm font-semibold text-[#1F1B18]">Pilih Tema &amp; Lengkapi Galeri</p>
+                    <p class="text-xs text-[#6B635B]">Coba pratinjau langsung tema yang cocok dengan konsep pernikahan dan unggah foto terbaikmu.</p>
+                </a>
+                <a href="{{ route('invitations.create') }}" class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] hover:border-[#9F4A54] transition space-y-1.5">
+                    <span class="text-xs font-semibold text-[#3F6A58]">Langkah 3</span>
+                    <p class="text-sm font-semibold text-[#1F1B18]">Terbitkan &amp; Bagikan ke WhatsApp</p>
+                    <p class="text-xs text-[#6B635B]">Nyalakan status Tayang, buat tautan personal nama tamu, lalu pantau RSVP secara langsung.</p>
+                </a>
+            </div>
+        </section>
+    @endif
+
+    <!-- 4 Focused Key Metrics -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl p-5 border border-[#E7E2DA]">
+            <p class="text-xs font-medium text-[#6B635B]">Undangan Tayang</p>
+            <p class="mt-2 text-2xl font-bold text-[#1F1B18]">{{ $stats['published_invitations'] }}</p>
+            <p class="mt-1 text-xs text-[#6B635B]">Dari {{ $stats['total_invitations'] }} total ({{ $stats['draft_invitations'] }} draf)</p>
         </div>
 
-        <!-- Published -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-            </div>
-            <div>
-                <p class="text-2xl font-bold text-emerald-600">{{ $stats['published_invitations'] }}</p>
-                <p class="text-xs sm:text-sm text-slate-500 font-medium">Published (Live)</p>
-            </div>
+        <div class="bg-white rounded-xl p-5 border border-[#E7E2DA]">
+            <p class="text-xs font-medium text-[#6B635B]">Total RSVP Masuk</p>
+            <p class="mt-2 text-2xl font-bold text-[#1F1B18]">{{ $stats['total_guests'] }}</p>
+            <p class="mt-1 text-xs text-[#6B635B]">Akumulasi semua undangan</p>
         </div>
 
-        <!-- Draft -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
-                </svg>
-            </div>
-            <div>
-                <p class="text-2xl font-bold text-slate-900">{{ $stats['draft_invitations'] }}</p>
-                <p class="text-xs sm:text-sm text-slate-500 font-medium">Draft</p>
-            </div>
+        <div class="bg-white rounded-xl p-5 border border-[#E7E2DA]">
+            <p class="text-xs font-medium text-[#6B635B]">Konfirmasi Hadir</p>
+            <p class="mt-2 text-2xl font-bold text-[#3F6A58]">{{ $stats['confirmed_guests'] }}</p>
+            <p class="mt-1 text-xs text-[#6B635B]">{{ $chartData['confirmed'] }}% dari total respon</p>
         </div>
 
-        <!-- Total Guests / RSVP -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
-                </svg>
-            </div>
-            <div>
-                <p class="text-2xl font-bold text-slate-900">{{ $stats['total_guests'] }}</p>
-                <p class="text-xs sm:text-sm text-slate-500 font-medium">Total RSVP Masuk</p>
-            </div>
-        </div>
-
-        <!-- Confirmed Hadir -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                </svg>
-            </div>
-            <div>
-                <p class="text-2xl font-bold text-emerald-600">{{ $stats['confirmed_guests'] }}</p>
-                <p class="text-xs sm:text-sm text-slate-500 font-medium">Hadir</p>
-            </div>
-        </div>
-
-        <!-- Declined -->
-        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
-                </svg>
-            </div>
-            <div>
-                <p class="text-2xl font-bold text-rose-600">{{ $stats['declined_guests'] }}</p>
-                <p class="text-xs sm:text-sm text-slate-500 font-medium">Tidak Hadir</p>
-            </div>
+        <div class="bg-white rounded-xl p-5 border border-[#E7E2DA]">
+            <p class="text-xs font-medium text-[#6B635B]">Sisa Kuota Undangan</p>
+            <p class="mt-2 text-2xl font-bold text-[#1F1B18]">
+                {{ ($currentPlan && $currentPlan->max_invitations >= 999) ? 'Unlimited' : $remainingQuota }}
+            </p>
+            <p class="mt-1 text-xs text-[#6B635B]">Paket {{ $currentPlan?->name ?? 'Free' }}</p>
         </div>
     </div>
 
-    <!-- Charts & Recent Activity Row -->
+    <!-- RSVP Breakdown & Recent Responses -->
     <div class="grid lg:grid-cols-2 gap-6">
-        <!-- Attendance Chart & Breakdown -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <h3 class="text-lg font-bold text-slate-900 mb-4">Statistik Kehadiran RSVP</h3>
+        <section class="bg-white rounded-xl p-6 border border-[#E7E2DA]">
+            <h3 class="text-base font-semibold text-[#1F1B18]">Komposisi Konfirmasi Kehadiran Tamu</h3>
+            <p class="text-xs text-[#6B635B] mt-0.5">Membantu memperkirakan porsi katering dan kesiapan tempat duduk.</p>
 
             @if($stats['total_guests'] > 0)
-                <div class="space-y-4">
-                    <!-- Hadir -->
+                <div class="mt-5 space-y-4">
                     <div>
-                        <div class="flex justify-between text-sm mb-1">
-                            <span class="text-slate-600 font-medium flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                Hadir
-                            </span>
-                            <span class="font-semibold text-slate-900">{{ $stats['confirmed_guests'] }} ({{ $chartData['confirmed'] }}%)</span>
+                        <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                            <span class="font-medium text-[#1F1B18]">Hadir</span>
+                            <span class="font-semibold text-[#3F6A58]">{{ $stats['confirmed_guests'] }} ({{ $chartData['confirmed'] }}%)</span>
                         </div>
-                        <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: {{ $chartData['confirmed'] }}%"></div>
+                        <div class="h-2 bg-[#F7F6F3] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#3F6A58] rounded-full" style="width: {{ $chartData['confirmed'] }}%"></div>
                         </div>
                     </div>
 
-                    <!-- Tidak Hadir -->
                     <div>
-                        <div class="flex justify-between text-sm mb-1">
-                            <span class="text-slate-600 font-medium flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                                Tidak Hadir
-                            </span>
-                            <span class="font-semibold text-slate-900">{{ $stats['declined_guests'] }} ({{ $chartData['declined'] }}%)</span>
+                        <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                            <span class="font-medium text-[#1F1B18]">Masih Ragu</span>
+                            <span class="font-semibold text-[#B4762C]">{{ $stats['pending_guests'] }} ({{ $chartData['pending'] }}%)</span>
                         </div>
-                        <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: {{ $chartData['declined'] }}%"></div>
+                        <div class="h-2 bg-[#F7F6F3] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#B4762C] rounded-full" style="width: {{ $chartData['pending'] }}%"></div>
                         </div>
                     </div>
 
-                    <!-- Masih Ragu / Pending -->
                     <div>
-                        <div class="flex justify-between text-sm mb-1">
-                            <span class="text-slate-600 font-medium flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                                Masih Ragu
-                            </span>
-                            <span class="font-semibold text-slate-900">{{ $stats['pending_guests'] }} ({{ $chartData['pending'] }}%)</span>
+                        <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                            <span class="font-medium text-[#1F1B18]">Tidak Hadir</span>
+                            <span class="font-semibold text-[#A63D40]">{{ $stats['declined_guests'] }} ({{ $chartData['declined'] }}%)</span>
                         </div>
-                        <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: {{ $chartData['pending'] }}%"></div>
+                        <div class="h-2 bg-[#F7F6F3] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#A63D40] rounded-full" style="width: {{ $chartData['declined'] }}%"></div>
                         </div>
                     </div>
                 </div>
             @else
-                <div class="text-center py-10">
-                    <p class="text-slate-400 text-sm">Belum ada respon RSVP dari tamu undangan.</p>
+                <div class="mt-6 p-6 rounded-lg bg-[#FAF8F5] border border-[#E7E2DA] text-center">
+                    <p class="text-sm font-medium text-[#1F1B18]">Belum ada konfirmasi RSVP masuk</p>
+                    <p class="mt-1 text-xs text-[#6B635B]">Data kehadiran akan tampil di sini setelah undanganmu diterbitkan dan tamu mulai merespon.</p>
                 </div>
             @endif
-        </div>
+        </section>
 
-        <!-- Recent RSVPs -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-slate-900">Respon RSVP Terbaru</h3>
-            </div>
+        <section class="bg-white rounded-xl p-6 border border-[#E7E2DA]">
+            <h3 class="text-base font-semibold text-[#1F1B18]">Konfirmasi Tamu Terbaru</h3>
+            <p class="text-xs text-[#6B635B] mt-0.5">Lima respon RSVP dan doa restu terakhir yang masuk.</p>
 
             @if($recentRsvps->count() > 0)
-                <div class="space-y-3">
+                <div class="mt-5 divide-y divide-[#E7E2DA]">
                     @foreach($recentRsvps as $rsvp)
-                        <div class="flex items-center gap-3 p-3 bg-slate-50/70 rounded-xl border border-slate-100/60">
-                            <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 font-bold text-xs flex items-center justify-center shrink-0">
-                                {{ strtoupper(substr($rsvp->name, 0, 1)) }}
-                            </div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-semibold text-slate-900 truncate">{{ $rsvp->name }}</p>
-                                <p class="text-xs text-slate-400 truncate">{{ $rsvp->invitation->groom_name }} & {{ $rsvp->invitation->bride_name }}</p>
+                        @php
+                            $att = is_object($rsvp->attendance) ? $rsvp->attendance->value : (string) $rsvp->attendance;
+                        @endphp
+                        <div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-[#1F1B18] truncate">{{ $rsvp->name }}</p>
+                                <p class="text-xs text-[#6B635B] truncate">{{ $rsvp->invitation->groom_name }} &amp; {{ $rsvp->invitation->bride_name }}</p>
                             </div>
                             <div class="text-right shrink-0">
-                                @php
-                                    $att = is_object($rsvp->attendance) ? $rsvp->attendance->value : (string) $rsvp->attendance;
-                                @endphp
-                                @if(in_array($att, ['confirmed', 'attending']))
-                                    <span class="px-2 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700 rounded-full">Hadir</span>
-                                @elseif(in_array($att, ['declined', 'not_attending']))
-                                    <span class="px-2 py-0.5 text-xs font-semibold bg-rose-100 text-rose-700 rounded-full">Tidak</span>
+                                @if(in_array($att, ['confirmed', 'attending'], true))
+                                    <span class="inline-block px-2 py-0.5 text-[11px] font-semibold bg-[#3F6A58]/10 text-[#3F6A58] rounded-md">Hadir</span>
+                                @elseif(in_array($att, ['declined', 'not_attending'], true))
+                                    <span class="inline-block px-2 py-0.5 text-[11px] font-semibold bg-[#A63D40]/10 text-[#A63D40] rounded-md">Tidak Hadir</span>
                                 @else
-                                    <span class="px-2 py-0.5 text-xs font-semibold bg-amber-100 text-amber-700 rounded-full">Ragu</span>
+                                    <span class="inline-block px-2 py-0.5 text-[11px] font-semibold bg-[#B4762C]/15 text-[#8A5A1E] rounded-md">Masih Ragu</span>
                                 @endif
-                                <p class="text-[11px] text-slate-400 mt-0.5">{{ $rsvp->responded_at?->diffForHumans() }}</p>
+                                <p class="text-[11px] text-[#6B635B] mt-0.5">{{ $rsvp->responded_at?->diffForHumans() }}</p>
                             </div>
                         </div>
                     @endforeach
                 </div>
             @else
-                <div class="text-center py-10">
-                    <p class="text-slate-400 text-sm">Belum ada tamu yang merespon undangan.</p>
+                <div class="mt-6 p-6 rounded-lg bg-[#FAF8F5] border border-[#E7E2DA] text-center">
+                    <p class="text-sm font-medium text-[#1F1B18]">Belum ada respon tamu</p>
+                    <p class="mt-1 text-xs text-[#6B635B]">Bagikan tautan undanganmu via WhatsApp untuk mulai menerima konfirmasi dan doa.</p>
                 </div>
             @endif
-        </div>
+        </section>
     </div>
 
     <!-- Recent Invitations -->
-    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-        <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-bold text-slate-900">Undangan Terbaru</h3>
-            <a href="{{ route('invitations.index') }}" class="text-xs sm:text-sm font-semibold text-rose-600 hover:text-rose-700">Lihat Semua Undangan &rarr;</a>
+    <section class="bg-white rounded-xl p-6 border border-[#E7E2DA]">
+        <div class="flex items-center justify-between gap-4 mb-5">
+            <div>
+                <h3 class="text-base font-semibold text-[#1F1B18]">Undangan Terbaru</h3>
+                <p class="text-xs text-[#6B635B] mt-0.5">Akses cepat menuju editor atau daftar buku tamu.</p>
+            </div>
+            <a href="{{ route('invitations.index') }}" class="text-xs sm:text-sm font-semibold text-[#9F4A54] hover:underline">
+                Lihat Semua
+            </a>
         </div>
 
         @if($recentInvitations->count() > 0)
             <div class="grid sm:grid-cols-3 gap-4">
                 @foreach($recentInvitations as $invitation)
-                    <a href="{{ route('invitations.edit', $invitation) }}" class="p-4 bg-slate-50/70 rounded-xl hover:bg-slate-100/80 border border-slate-100 transition group">
-                        <p class="font-semibold text-slate-900 group-hover:text-rose-600 transition truncate">{{ $invitation->groom_name }} & {{ $invitation->bride_name }}</p>
-                        <p class="text-xs text-slate-500 mt-1">{{ $invitation->event_date?->format('d M Y') }}</p>
-                        <div class="mt-3">
+                    <a href="{{ route('invitations.edit', $invitation) }}" class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2DA] hover:border-[#9F4A54] transition block space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="font-semibold text-sm text-[#1F1B18] truncate">{{ $invitation->groom_name }} &amp; {{ $invitation->bride_name }}</p>
                             @if($invitation->is_published)
-                                <span class="px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-700 rounded-full">Published</span>
+                                <span class="px-2 py-0.5 text-[11px] font-semibold bg-[#3F6A58]/10 text-[#3F6A58] rounded-md shrink-0">Tayang</span>
                             @else
-                                <span class="px-2 py-0.5 text-[11px] font-bold bg-slate-200 text-slate-600 rounded-full">Draft</span>
+                                <span class="px-2 py-0.5 text-[11px] font-semibold bg-[#B4762C]/15 text-[#8A5A1E] rounded-md shrink-0">Draf</span>
                             @endif
                         </div>
+                        <p class="text-xs text-[#6B635B]">{{ $invitation->event_date?->translatedFormat('d F Y') }}</p>
+                        <p class="text-xs text-[#8C6D46] font-medium">{{ $invitation->template?->name ?? 'Tema Default' }}</p>
                     </a>
                 @endforeach
             </div>
         @else
-            <div class="text-center py-8">
-                <p class="text-slate-400 text-sm mb-3">Anda belum memiliki undangan yang dibuat.</p>
-                <a href="{{ route('invitations.create') }}" class="text-rose-600 font-semibold text-sm hover:underline">Mulai Buat Undangan Pertama</a>
+            <div class="p-6 rounded-lg bg-[#FAF8F5] border border-[#E7E2DA] text-center">
+                <p class="text-sm text-[#6B635B]">Belum ada undangan yang dibuat. Mulai dari mengisi nama mempelai dan jadwal acara, kamu selalu bisa mengubahnya nanti.</p>
+                <a href="{{ route('invitations.create') }}" class="mt-3 inline-flex items-center justify-center min-h-[42px] px-4 py-2 rounded-lg bg-[#9F4A54] hover:bg-[#853B44] text-white text-xs font-semibold transition">
+                    Buat Undangan Pertama
+                </a>
             </div>
         @endif
-    </div>
+    </section>
 </div>
 @endsection

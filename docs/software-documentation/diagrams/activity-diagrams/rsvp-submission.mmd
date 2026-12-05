@@ -1,0 +1,12 @@
+flowchart TD
+    A([Tamu Buka /undangan/slug?to=Nama]) --> B{is_published = true?}
+    B -- Tidak --> C[Tampilkan 404 Not Found]
+    B -- Ya --> D[Tampilkan Cover & Tombol Buka Undangan]
+    D --> E[Putar Musik Latar & Jelajahi Undangan]
+    E --> F[Isi Form RSVP & Doa Restu]
+    F --> G[AJAX POST /undangan/slug/rsvp]
+    G --> H{Validasi & Rate Limit Lolos?}
+    H -- Tidak --> I[Tampilkan Pesan Error]
+    H -- Ya --> J[Simpan ke Tabel guests]
+    J --> K[Tampilkan Kartu Terima Kasih & Update Wishes Feed]
+    K --> L([Selesai])

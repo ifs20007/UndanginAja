@@ -1,0 +1,85 @@
+erDiagram
+    users ||--o{ invitations : "memiliki"
+    users ||--o{ transactions : "melakukan"
+    users ||--o{ ai_generation_logs : "mencatat_planned"
+    plans ||--o{ transactions : "tujuan"
+    templates ||--o{ invitations : "diterapkan_ke"
+    invitations ||--o{ guests : "menerima_rsvp"
+    invitations ||--o{ invitation_galleries : "memiliki_foto"
+    invitations ||--o{ voice_comments : "menerima_suara"
+    invitations ||--o{ ai_generation_logs : "terkait_planned"
+    guests ||--o| voice_comments : "merekam"
+
+    users {
+        bigint id PK
+        string name
+        string email UK
+        string subscription_plan
+        datetime subscription_expires_at
+        int wa_blast_quota
+    }
+    plans {
+        bigint id PK
+        string slug UK
+        int price
+        json features
+        int max_invitations
+        int wa_blast_quota
+    }
+    transactions {
+        bigint id PK
+        bigint user_id FK
+        bigint plan_id FK
+        string order_id UK
+        bigint amount
+        enum status
+        datetime paid_at
+    }
+    templates {
+        bigint id PK
+        string slug UK
+        enum category
+        boolean is_premium
+    }
+    invitations {
+        bigint id PK
+        bigint user_id FK
+        bigint template_id FK
+        string slug UK
+        string groom_name
+        string bride_name
+        date event_date
+        json love_stories
+        json theme_config
+        boolean is_published
+        datetime deleted_at
+    }
+    guests {
+        bigint id PK
+        bigint invitation_id FK
+        string name
+        enum attendance
+        text message
+        datetime responded_at
+    }
+    invitation_galleries {
+        bigint id PK
+        bigint invitation_id FK
+        string image_path
+        int order
+    }
+    voice_comments {
+        bigint id PK
+        bigint guest_id FK
+        bigint invitation_id FK
+        string audio_path
+    }
+    ai_generation_logs {
+        bigint id PK
+        bigint user_id FK
+        bigint invitation_id FK
+        string feature_type
+        string tone
+        int tokens_used
+        string status
+    }

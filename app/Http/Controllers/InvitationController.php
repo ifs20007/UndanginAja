@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreInvitationRequest;
 use App\Http\Requests\UpdateInvitationRequest;
+use App\Models\AiGenerationLog;
 use App\Models\Invitation;
 use App\Models\Template;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -175,14 +176,64 @@ class InvitationController extends Controller
     {
         $this->authorize('update', $invitation);
 
-        $invitation->load('galleries');
-        $templates = Template::all();
+        $invitation->load(['galleries', 'template']);
+        $templates = Template::orderByDesc('is_premium')->orderBy('name')->get();
+        $dailyLimit = max(1, (int) config('ai.daily_limit_per_invitation', 10));
+        $usedAiToday = AiGenerationLog::where('invitation_id', $invitation->id)
+            ->where('feature_type', 'love_story')
+            ->successful()
+            ->today()
+            ->count();
+
+        $guestStats = [
+            'total' => $invitation->guests()->count(),
+            'confirmed' => $invitation->guests()->confirmed()->count(),
+            'declined' => $invitation->guests()->declined()->count(),
+            'pending' => $invitation->guests()->pending()->count(),
+        ];
+
+        $curatedTracks = [
+            [
+                'title' => 'Romantic Wedding Piano',
+                'mood' => 'Piano lembut, klasik',
+                'url' => 'https://assets.mixkit.co/music/preview/mixkit-romantic-wedding-28.mp3',
+            ],
+            [
+                'title' => 'Beautiful Dream',
+                'mood' => 'Akustik hangat',
+                'url' => 'https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3',
+            ],
+            [
+                'title' => 'Serene View',
+                'mood' => 'Instrumental tenang',
+                'url' => 'https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3',
+            ],
+            [
+                'title' => 'Wedding Harp & Strings',
+                'mood' => 'Harpa & gesek elegan',
+                'url' => 'https://assets.mixkit.co/music/preview/mixkit-wedding-harp-672.mp3',
+            ],
+            [
+                'title' => 'A Very Happy Christmas Acoustic',
+                'mood' => 'Gitar manis & ceria',
+                'url' => 'https://assets.mixkit.co/music/preview/mixkit-valley-sunset-127.mp3',
+            ],
+            [
+                'title' => 'Silent Descent',
+                'mood' => 'Sakral & syahdu',
+                'url' => 'https://assets.mixkit.co/music/preview/mixkit-spirit-in-the-woods-139.mp3',
+            ],
+        ];
 
         return view('invitations.edit', [
             'invitation' => $invitation,
             'freeTemplates' => $templates->where('is_premium', false),
             'premiumTemplates' => $templates->where('is_premium', true),
             'canUsePremium' => auth()->user()->hasActiveSubscription(),
+            'aiRemainingQuota' => max(0, $dailyLimit - $usedAiToday),
+            'aiDailyLimit' => $dailyLimit,
+            'guestStats' => $guestStats,
+            'curatedTracks' => $curatedTracks,
         ]);
     }
 
@@ -208,7 +259,17 @@ class InvitationController extends Controller
             $rawConfig = $request->input('theme_config', []);
             $existingConfig = $invitation->theme_config ?? [];
 
-            if (! empty($rawConfig['bank_name']) || ! empty($rawConfig['bank_account'])) {
+            if (isset($rawConfig['bank_accounts']) && is_array($rawConfig['bank_accounts'])) {
+                $rawConfig['bank_accounts'] = collect($rawConfig['bank_accounts'])
+                    ->filter(fn ($acc) => is_array($acc) && (! empty($acc['bank_name']) || ! empty($acc['account_number'])))
+                    ->map(fn ($acc) => [
+                        'bank_name' => trim((string) ($acc['bank_name'] ?? '')),
+                        'account_number' => trim((string) ($acc['account_number'] ?? '')),
+                        'account_holder' => trim((string) ($acc['account_holder'] ?? ($validated['groom_name'] ?? $invitation->groom_name))),
+                    ])
+                    ->values()
+                    ->all();
+            } elseif (! empty($rawConfig['bank_name']) || ! empty($rawConfig['bank_account'])) {
                 $rawConfig['bank_accounts'] = [
                     [
                         'bank_name' => $rawConfig['bank_name'] ?? 'Bank Central Asia (BCA)',

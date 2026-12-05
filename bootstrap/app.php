@@ -14,7 +14,6 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->validateCsrfTokens(except: [
             'payments/notification',
-            'undangan/*/rsvp',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             PlanSeeder::class,
             TemplateSeeder::class,
             UserSeeder::class,
+            RealisticDemoInvitationSeeder::class,
         ]);
     }
 }

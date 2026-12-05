@@ -31,7 +31,7 @@ class TransactionController extends Controller
         }
 
         // Generate unique order ID
-        $orderId = 'NIKAHYUK-'.$user->id.'-'.time();
+        $orderId = 'UNDANGINAJA-'.$user->id.'-'.time();
 
         // Create initial transaction record
         $transaction = Transaction::create([
@@ -85,11 +85,29 @@ class TransactionController extends Controller
     public function notification(Request $request): JsonResponse
     {
         try {
-            $notification = new Notification;
+            $orderId = (string) $request->input('order_id', '');
+            $statusCode = (string) $request->input('status_code', '');
+            $grossAmount = (string) $request->input('gross_amount', '');
+            $signatureKey = (string) $request->input('signature_key', '');
+            $serverKey = (string) config('midtrans.server_key', '');
 
-            $orderId = $notification->order_id;
-            $transactionStatus = $notification->transaction_status;
-            $fraudStatus = $notification->fraud_status;
+            if ($orderId !== '' && $statusCode !== '' && $grossAmount !== '' && $signatureKey !== '' && $serverKey !== '') {
+                $expectedSignature = hash('sha512', $orderId.$statusCode.$grossAmount.$serverKey);
+
+                if (! hash_equals($expectedSignature, $signatureKey)) {
+                    Log::warning('Midtrans Webhook: Invalid signature key', ['order_id' => $orderId]);
+
+                    return response()->json(['message' => 'Invalid signature'], 403);
+                }
+
+                $transactionStatus = (string) $request->input('transaction_status', '');
+                $fraudStatus = (string) $request->input('fraud_status', 'accept');
+            } else {
+                $notification = new Notification;
+                $orderId = (string) $notification->order_id;
+                $transactionStatus = (string) $notification->transaction_status;
+                $fraudStatus = (string) ($notification->fraud_status ?? 'accept');
+            }
 
             $transaction = Transaction::where('order_id', $orderId)->first();
 
@@ -97,6 +115,10 @@ class TransactionController extends Controller
                 Log::warning('Midtrans Webhook: Transaction not found for Order ID '.$orderId);
 
                 return response()->json(['message' => 'Transaction not found'], 404);
+            }
+
+            if ($transaction->status === TransactionStatus::Paid) {
+                return response()->json(['message' => 'OK']);
             }
 
             if ($transactionStatus === 'capture') {
@@ -107,7 +129,7 @@ class TransactionController extends Controller
                 $this->handleSuccessPayment($transaction);
             } elseif ($transactionStatus === 'pending') {
                 $transaction->update(['status' => TransactionStatus::Pending]);
-            } elseif (in_array($transactionStatus, ['deny', 'expire', 'cancel'])) {
+            } elseif (in_array($transactionStatus, ['deny', 'expire', 'cancel'], true)) {
                 $transaction->update(['status' => TransactionStatus::Failed]);
             }
 

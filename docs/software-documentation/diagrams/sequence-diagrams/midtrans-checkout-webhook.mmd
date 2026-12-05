@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor User
+    participant Browser
+    participant App as Laravel (TransactionController)
+    participant DB as MySQL
+    participant Midtrans as Midtrans Snap API
+
+    User->>Browser: Klik "Bayar Sekarang"
+    Browser->>App: POST /transactions {plan_id}
+    App->>DB: Insert transactions (status: pending)
+    App->>Midtrans: Snap::getSnapToken(payload)
+    Midtrans-->>App: snap_token
+    App-->>Browser: 200 JSON {snap_token, order_id}
+    Browser->>Midtrans: snap.pay(snap_token)
+    User->>Midtrans: Selesaikan Pembayaran
+    Midtrans->>App: POST /payments/notification (exempt CSRF)
+    App->>App: Verifikasi Notification & Signature Key
+    App->>DB: Update transactions (paid) & users (subscription_plan, +30d)
+    App-->>Midtrans: 200 OK
